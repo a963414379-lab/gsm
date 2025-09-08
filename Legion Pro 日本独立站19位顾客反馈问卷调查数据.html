@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGM Legion Pro 用户反馈分析报告 - 更新版</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0066cc 0%, #003366 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0066cc;
+            color: #003366;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 20px 0 15px;
+            color: #0066cc;
+        }
+        
+        .summary {
+            background-color: #e9f7fe;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #0066cc;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            height: 400px;
+        }
+        
+        .feedback-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-box {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4e73df;
+        }
+        
+        .feedback-list {
+            margin-top: 20px;
+        }
+        
+        .feedback-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .feedback-item:nth-child(even) {
+            background-color: #e9f7fe;
+            border-left-color: #0099ff;
+        }
+        
+        .note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AGM Legion Pro 用户反馈分析报告</h1>
+        <p>基于19位用户的问卷调查结果 • 数据收集日期: 2025年9月3-7日</p>
+    </header>
+
+    <div class="summary">
+        <h2>报告概述</h2>
+        <p>本报告基于19位AGM Legion Pro用户的反馈数据生成，涵盖了产品第一印象、核心功能评价、综合满意度、改进建议以及未来期望等方面。数据通过Google表单收集，可视化图表基于用户反馈生成。</p>
+        <p>此次更新包含了更多用户的反馈，使数据更加全面和具有代表性。</p>
+    </div>
+
+    <div class="section">
+        <h2>第一部分：产品第一印象与核心功能</h2>
+        
+        <h3>1. 购买Legion Pro最主要的原因</h3>
+        <div class="chart-container">
+            <canvas id="purchaseReasonChart"></canvas>
+        </div>
+        
+        <h3>2. 日常使用中最喜欢的功能</h3>
+        <div class="chart-container">
+            <canvas id="favoriteFeatureChart"></canvas>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>第二部分：产品综合评价</h2>
+        
+        <h3>3. 对附赠双色可更换表带的看法</h3>
+        <div class="chart-container">
+            <canvas id="strapOpinionChart"></canvas>
+        </div>
+        
+        <h3>4. 综合满意度评分 (1-10分)</h3>
+        <div class="chart-container">
+            <canvas id="satisfactionChart"></canvas>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>第三部分：改进点与详细反馈</h2>
+        
+        <h3>5. 不满意的方面（多选）</h3>
+        <div class="chart-container">
+            <canvas id="complaintsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>第四部分：自由意见与未来展望</h2>
+        
+        <div class="feedback-section">
+            <h3>6. 对新产品或配件的期待或建议</h3>
+            
+            <div class="summary-box">
+                <h4>智能总结</h4>
+                <p>用户对新产品和配件的主要期待集中在以下几个方面：</p>
+                <ul>
+                    <li><strong>健康监测功能增强</strong> - 多位用户希望增加血压和体温测量功能</li>
+                    <li><strong>更多表带选择</strong> - 用户希望有更多样式和材质的表带可选</li>
+                    <li><strong>表盘个性化</strong> - 用户期待更多表盘设计和自定义选项</li>
+                    <li><strong>电池与充电改进</strong> - 包括延长电池寿命和提供备用充电线</li>
+                    <li><strong>专业功能扩展</strong> - 如高尔夫距离测量等专业运动功能</li>
+                    <li><strong>多语言支持</strong> - 特别是日语说明书的提供</li>
+                </ul>
+            </div>
+            
+            <div class="feedback-list">
+                <div class="feedback-item">血圧や体温測定機能を追加してほしい (希望增加血压和体温测量功能)</div>
+                <div class="feedback-item">文字盤等は見やすい　血圧計機能が欲しいです (表盘等很容易看清。想要血压计功能)</div>
+                <div class="feedback-item">血圧測定器は欲しい (想要血压测量功能)</div>
+                <div class="feedback-item">充電ケーブルの予備があれば良いと思う。 (有备用充电线就好了)</div>
+                <div class="feedback-item">画面のデザインを増やして欲しい。 (希望增加更多表盘设计)</div>
+                <div class="feedback-item">地図案内 (地图导航)</div>
+                <div class="feedback-item">スタイリッシュなバンド (更时尚的表带)</div>
+                <div class="feedback-item">日本語の取扱説明書が必要です (需要日语说明书)</div>
+                <div class="feedback-item">距離計測機能を搭載したゴルフに特化したモデルの発売を期待します。 (期待推出搭载距离测量功能的高尔夫专用型号)</div>
+                <div class="feedback-item">フレームの色にカラーバリエーションがあればもっとよかった。 (如果表框颜色有更多选择会更好)</div>
+                <div class="feedback-item">純正ストラップを発売してほしい (希望发售原装表带)</div>
+                <div class="feedback-item">画面サイズはこのぐらいの方がいい。大きすぎると腕に似合わないので (这个屏幕尺寸刚好。太大了和手腕不配)</div>
+                <div class="feedback-item">血圧測定、 (血压测量)</div>
+                <div class="feedback-item">バッテリーの持ち時間 ((改善)电池续航时间)</div>
+                <div class="feedback-item">ウォッチフェイスの種類を増やして欲しい。もっとシンプルなものもあって良い (希望增加表盘种类。更简约的也不错)</div>
+                <div class="feedback-item">腕上げ点灯の感度を調節出来るようにして欲しい (希望可以调节抬腕亮屏的灵敏度)</div>
+                <div class="feedback-item">各測定について結果の評価、改善ポイントが実測値と連動されたらよりありがたい。 (希望各项测量的结果评估和改进点能与实测值联动)</div>
+                <div class="feedback-item">バッテリーの持ちが良いとは思えないので予備の充電ケーブルが欲しい (觉得电池续航不够好，所以想要备用充电线)</div>
+                <div class="feedback-item">オフラインマップが5つくらい保存できれば最高 (如果离线地图能保存5个左右就太好了)</div>
+            </div>
+        </div>
+        
+        <div class="feedback-section">
+            <h3>7. 其他意见或建议</h3>
+            
+            <div class="summary-box">
+                <h4>智能总结</h4>
+                <p>用户的其他意见主要集中在以下几个方面：</p>
+                <ul>
+                    <li><strong>产品稳定性问题</strong> - 多位用户反映设备会冻结，需要强制重启</li>
+                    <li><strong>佩戴舒适度</strong> - 用户希望表带更柔软，尺寸更小</li>
+                    <li><strong>界面与功能定制</strong> - 用户希望有更多自定义选项</li>
+                    <li><strong>价格与支付透明度</strong> - 有用户提到网站显示价格与实际支付货币不一致的问题</li>
+                    <li><strong>多语言支持</strong> - 继续强调需要日语说明书</li>
+                    <li><strong>客户服务</strong> - 有用户表扬客服响应速度快</li>
+                </ul>
+            </div>
+            
+            <div class="feedback-list">
+                <div class="feedback-item">腕に装着する時バンドが固くもう少しスムーズに装着できればgoodです (戴到手腕上时表带有点硬，如果能更顺滑地佩戴就好了)</div>
+                <div class="feedback-item">血圧計機能がが搭載されるの期待してます (期待搭载血压计功能)</div>
+                <div class="feedback-item">サポートの対応が早くて良かった。 (客服响应很快，很好)</div>
+                <div class="feedback-item">とても気に入ってます (非常喜欢)</div>
+                <div class="feedback-item">日本語の取扱説明書が必要です (需要日语说明书)</div>
+                <div class="feedback-item">価格との折合いかとは思うが、もう少し上質素材のストラップを希望します。 (虽然知道和价格有关，但还是希望使用更优质材料的表带)</div>
+                <div class="feedback-item">・5でも書きましたが、天気の設定で現在地の自動更新があればよかったです。・文字盤の背景をスマホに入ってる画像とか時計の位置とかを自由にカスタマイズ出来たらよかったです。・天気や運動、設定とか色々出る画面でいらないものを消せる機能も欲しいです。・左右にスワイプする画面のカスタマイズできるようにして欲しいです。あと計測の正確性や防水性などの耐久性は使っていくうちにわかると思うので期待します。 (正如在第5点中也写到的，天气设置中如果能自动更新当前位置就好了。如果能自由自定义表盘背景（例如用手机里的图片）、时间位置等就好了。还希望有能删除天气、运动、设置等各种页面中不需要内容的功能。希望可以自定义左右滑动的页面。测量的准确性和防水性等耐用性，相信在使用过程中会体现出来，我期待着。)</div>
+                <div class="feedback-item">とくになし (没有)</div>
+                <div class="feedback-item">フェース画像の充実。もう少し落ち着いたトーンのもの (丰富表盘图片。希望多一些色调更沉稳的)</div>
+                <div class="feedback-item">もう一回り小さいサイズ (希望尺寸再小一圈)</div>
+                <div class="feedback-item">スタイルのストラップを発売して欲しい。 (希望发售时尚的表带)</div>
+                <div class="feedback-item">とにかくフリーズだけはどうにかしてほしい。せっかくの健康データが消えてしまうのが残念すぎる (总之希望解决冻结问题。好不容易记录的健康数据丢失太遗憾了)</div>
+                <div class="feedback-item">HPでは円表示されてたのに、決済はドルでした。HPでの価格より高く決済された。それはないだろうと思う。 (网站上显示的是日元，但结算时用的是美元。结算金额比网站上的价格高。觉得这样不合适)</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>报告生成时间: 2025年9月8日 | 数据来源: AGM Legion Pro用户问卷调查</p>
+        <p>© 2025 AGM MOBILE - 所有权利保留</p>
+    </footer>
+
+    <script>
+        // 图表数据和配置
+        document.addEventListener('DOMContentLoaded', function() {
+            // 购买原因图表
+            const purchaseReasonCtx = document.getElementById('purchaseReasonChart').getContext('2d');
+            new Chart(purchaseReasonCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['军事规格耐久性', '超长电池续航', '离线地图与GPS', '高级别防水防尘', '丰富运动模式'],
+                    datasets: [{
+                        data: [7, 7, 3, 1, 1],
+                        backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '用户购买主要原因分布 (共19份回复)'
+                        },
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+            
+            // 最喜欢功能图表
+            const favoriteFeatureCtx = document.getElementById('favoriteFeatureChart').getContext('2d');
+            new Chart(favoriteFeatureCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['步数与卡路里', '心率与血氧', '时间与天气', '通知确认', '离线地图与GPS', '运动记录', '睡眠质量', '手表设计'],
+                    datasets: [{
+                        data: [4, 4, 3, 3, 2, 1, 1, 1],
+                        backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796', '#5a5c69', '#0066cc']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '日常最喜欢功能分布 (共19份回复)'
+                        },
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+            
+            // 表带看法图表
+            const strapOpinionCtx = document.getElementById('strapOpinionChart').getContext('2d');
+            new Chart(strapOpinionCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['挺好', '非常喜欢', '普通', '不太喜欢'],
+                    datasets: [{
+                        data: [10, 5, 4, 0],
+                        backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '对表带设计的看法分布 (共19份回复)'
+                        }
+                    }
+                }
+            });
+            
+            // 满意度图表
+            const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+            new Chart(satisfactionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+                    datasets: [{
+                        label: '评分人数',
+                        data: [1, 0, 0, 0, 0, 2, 4, 7, 3, 2],
+                        backgroundColor: '#4e73df'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '人数'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '满意度评分 (1-10分)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '用户综合满意度分布 (共19份回复)'
+                        }
+                    }
+                }
+            });
+            
+            // 不满意方面图表
+            const complaintsCtx = document.getElementById('complaintsChart').getContext('2d');
+            new Chart(complaintsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['屏幕显示', '佩戴感', 'GPS精度', '语言支持', '电池续航', 'App体验', '阳光下看不清', '天气自动更新', 'Line通知', '冻结问题'],
+                    datasets: [{
+                        label: '提及次数',
+                        data: [4, 4, 4, 4, 3, 3, 1, 1, 1, 1],
+                        backgroundColor: '#e74a3b'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '提及次数'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '用户不满意方面分布 (多选，共19份回复)'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
